@@ -65,7 +65,7 @@ export const aboutContent = {
         "Dockerized CI/CD, Linux operations, and Microsoft Azure experience for reliable cloud delivery under real production pressure.",
     },
   ],
-  portraitImage: "/profile/rodin.jpg",
+  portraitImage: "/profile/rodin_cp.png",
   location: "Kigali, Rwanda",
   phone: "+250 794 415 318",
   organizations: "Open to opportunities · Contract alumni: EchoSols · Loxotech · RTB",
