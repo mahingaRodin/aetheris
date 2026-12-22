@@ -24,7 +24,7 @@ function listen(update: () => void) {
   pref.addEventListener("change", update);
   return () => pref.removeEventListener("change", update);
 }
-export function HomePage({ enabled }: { enabled: boolean }) {
+export function HomePage() {
   const reduced = useSyncExternalStore(
     listen,
     () => matchMedia(query).matches,
@@ -55,7 +55,7 @@ export function HomePage({ enabled }: { enabled: boolean }) {
           <Pricing />
           <Testimonials />
           <FAQ />
-          <Contact enabled={enabled} />
+          <Contact />
         </main>
         <Footer />
       </div>
