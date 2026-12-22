@@ -21,8 +21,22 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const close = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    const desktop = matchMedia("(min-width:1280px)");
+    const resize = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", resize);
+    window.addEventListener("keydown", close);
+    const content = document.querySelectorAll<HTMLElement>("main,footer");
+    content.forEach((el) => (el.inert = open));
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
+      content.forEach((el) => (el.inert = false));
+      desktop.removeEventListener("change", resize);
+      window.removeEventListener("keydown", close);
       document.body.style.overflow = "";
     };
   }, [open]);
@@ -78,6 +92,7 @@ export function Navbar() {
               <motion.a
                 key={link.href}
                 href={link.href}
+                aria-current={active === link.href ? "location" : undefined}
                 whileHover={{ y: -1 }}
                 whileTap={{ scale: 0.96 }}
                 className={cn(
@@ -103,14 +118,15 @@ export function Navbar() {
               href="#contact"
               className="min-w-0 px-6 py-2.5 text-[11px]"
             >
-              Initiate Handshake
+              Hire Me
             </MagneticButton>
           </div>
 
           <motion.button
             type="button"
+            aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="text-primary xl:hidden"
+            className="text-primary p-2 xl:hidden"
             whileTap={{ scale: 0.9 }}
             onClick={() => setOpen((v) => !v)}
           >
@@ -130,33 +146,16 @@ export function Navbar() {
             animate={{ y: 0 }}
             exit={{ y: "-100%" }}
             transition={{ duration: 0.5, ease: [0.77, 0, 0.175, 1] }}
-            className="fixed inset-0 z-40 flex flex-col bg-background/98 backdrop-blur-xl xl:hidden"
+            className="fixed inset-0 z-40 overflow-auto flex flex-col bg-background/98 backdrop-blur-xl xl:hidden"
           >
-            <div className="flex items-center justify-between px-4 py-4">
-              <div className="flex items-center gap-3">
-                <BrandLogo size={32} />
-                <span className="font-display text-xl font-bold tracking-tighter text-gold-gradient">
-                  {siteConfig.brand}
-                </span>
-              </div>
-              <button
-                type="button"
-                aria-label="Close menu"
-                className="text-primary"
-                onClick={() => setOpen(false)}
-              >
-                <X size={28} strokeWidth={1.5} />
-              </button>
-            </div>
-
-            <div className="flex flex-1 flex-col items-center justify-center gap-7">
+            <div className="flex flex-1 flex-col items-center justify-center gap-4 pt-20 pb-6">
               {navLinks.map((link, i) => (
                 <motion.a
                   key={link.href}
                   href={link.href}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.07 * i + 0.12 }}
+                  transition={{ delay: 0.025 * i + 0.06 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setOpen(false)}
                   className="font-display text-3xl font-bold tracking-tight text-foreground transition-colors hover:text-primary"
@@ -167,11 +166,11 @@ export function Navbar() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.75 }}
+                transition={{ delay: 0.25 }}
                 className="mt-4"
               >
                 <MagneticButton href="#contact" onClick={() => setOpen(false)}>
-                  Initiate Handshake
+                  Hire Me
                 </MagneticButton>
               </motion.div>
             </div>

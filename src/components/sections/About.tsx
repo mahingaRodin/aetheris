@@ -5,12 +5,12 @@ import { motion } from "framer-motion";
 import { Bot, MapPin, Shield, Terminal } from "lucide-react";
 import { aboutContent, siteConfig } from "@/data";
 
-const pillarIcons = [Terminal, Bot, Shield];
+const pillarIcons = [Terminal, Shield, Bot];
 
 export function About() {
   return (
     <section id="about" className="py-24 md:py-32">
-      <div className="container-aetheris grid items-center gap-16 md:grid-cols-2 md:gap-20">
+      <div className="container-aetheris grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -18,7 +18,7 @@ export function About() {
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="relative"
         >
-          <div className="absolute -inset-4 -z-10 translate-x-4 translate-y-4 border border-white/10" />
+          <div className="absolute -inset-2 -z-10 translate-x-1 translate-y-2 md:-inset-4 md:translate-x-4 md:translate-y-4 border border-white/10" />
           <motion.div
             whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.5 }}
@@ -30,7 +30,7 @@ export function About() {
               fill
               className="object-cover object-top brightness-[0.72] contrast-[1.05] saturate-[0.85] transition-all duration-700"
               sizes="(max-width: 768px) 100vw, 40vw"
-              priority
+              loading="lazy"
             />
             {/* Neutral dark wash — reduces gold cast / glare */}
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_20%,rgba(0,0,0,0.15),transparent_55%),linear-gradient(to_top,rgba(10,10,10,0.78)_0%,rgba(10,10,10,0.28)_42%,rgba(10,10,10,0.35)_100%)]" />
@@ -62,8 +62,7 @@ export function About() {
             {aboutContent.eyebrow}
           </p>
           <h2 className="mb-3 font-display text-3xl font-bold tracking-tight md:text-4xl">
-            {siteConfig.name.split(" ")[0]}&apos;s{" "}
-            <span className="text-primary">Architecture</span>
+            About <span className="text-primary">Me</span>
           </h2>
           <p className="mb-2 flex items-center gap-2 font-mono text-xs text-muted">
             <MapPin size={14} className="text-primary" />

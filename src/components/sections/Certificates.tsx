@@ -14,14 +14,15 @@ export function Certificates() {
   const [active, setActive] = useState<Certificate | null>(null);
 
   const isImage =
-    active?.previewType === "image" || Boolean(active?.imagePath && !active?.pdfPath);
+    active?.previewType === "image" ||
+    Boolean(active?.imagePath && !active?.pdfPath);
 
   return (
     <section id="certificates" className="relative z-[2] py-24 md:py-32">
       <div className="container-aetheris">
         <div className="mb-14 max-w-3xl">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Verified Credentials
+            Professional development
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
             Certificates
@@ -83,29 +84,33 @@ export function Certificates() {
         </div>
       </div>
 
-      <PdfViewerModal
-        open={Boolean(active) && !isImage}
-        onClose={() => setActive(null)}
-        title={active?.title ?? ""}
-        subtitle={
-          active
-            ? `${active.issuer} · ${active.date} · ${active.credentialId}`
-            : undefined
-        }
-        pdfPath={active?.pdfPath ?? ""}
-      />
+      {active && !isImage && (
+        <PdfViewerModal
+          open={Boolean(active) && !isImage}
+          onClose={() => setActive(null)}
+          title={active?.title ?? ""}
+          subtitle={
+            active
+              ? `${active.issuer} · ${active.date} · ${active.credentialId}`
+              : undefined
+          }
+          pdfPath={active?.pdfPath ?? ""}
+        />
+      )}
 
-      <ImageViewerModal
-        open={Boolean(active) && isImage}
-        onClose={() => setActive(null)}
-        title={active?.title ?? ""}
-        subtitle={
-          active
-            ? `${active.issuer} · ${active.date} · ${active.credentialId}`
-            : undefined
-        }
-        imagePath={active?.imagePath ?? ""}
-      />
+      {active && isImage && (
+        <ImageViewerModal
+          open={Boolean(active) && isImage}
+          onClose={() => setActive(null)}
+          title={active?.title ?? ""}
+          subtitle={
+            active
+              ? `${active.issuer} · ${active.date} · ${active.credentialId}`
+              : undefined
+          }
+          imagePath={active?.imagePath ?? ""}
+        />
+      )}
     </section>
   );
 }

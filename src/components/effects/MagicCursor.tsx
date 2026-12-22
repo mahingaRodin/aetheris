@@ -1,7 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence, useMotionValue, useSpring } from "framer-motion";
+import {
+  motion,
+  AnimatePresence,
+  useMotionValue,
+  useSpring,
+} from "framer-motion";
 
 type Ripple = { id: number; x: number; y: number };
 
@@ -16,12 +21,15 @@ export function MagicCursor() {
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     if (!fine || reduce) return;
-    setEnabled(true);
+
     document.documentElement.classList.add("magic-cursor");
 
     const onMove = (e: MouseEvent) => {
+      setEnabled(true);
       x.set(e.clientX);
       y.set(e.clientY);
       const target = e.target as HTMLElement | null;
@@ -35,7 +43,10 @@ export function MagicCursor() {
 
     const onDown = (e: MouseEvent) => {
       const id = Date.now();
-      setRipples((prev) => [...prev.slice(-4), { id, x: e.clientX, y: e.clientY }]);
+      setRipples((prev) => [
+        ...prev.slice(-4),
+        { id, x: e.clientX, y: e.clientY },
+      ]);
       window.setTimeout(() => {
         setRipples((prev) => prev.filter((r) => r.id !== id));
       }, 700);
@@ -87,7 +98,13 @@ export function MagicCursor() {
             aria-hidden
             className="pointer-events-none fixed z-[119] rounded-full border border-secondary"
             style={{ left: ripple.x, top: ripple.y }}
-            initial={{ width: 8, height: 8, x: "-50%", y: "-50%", opacity: 0.9 }}
+            initial={{
+              width: 8,
+              height: 8,
+              x: "-50%",
+              y: "-50%",
+              opacity: 0.9,
+            }}
             animate={{ width: 96, height: 96, opacity: 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: "easeOut" }}

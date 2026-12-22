@@ -38,6 +38,25 @@ export function ImageViewerModal({
     <AnimatePresence>
       {open && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          onKeyDown={(e) => {
+            if (e.key !== "Tab") return;
+            const controls = e.currentTarget.querySelectorAll<HTMLElement>(
+              "button:enabled, a[href]",
+            );
+            const first = controls[0],
+              last = controls[controls.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            }
+            if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }}
           className="fixed inset-0 z-[80] flex items-center justify-center p-3 md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -80,6 +99,7 @@ export function ImageViewerModal({
                   type="button"
                   onClick={onClose}
                   className="rounded-full border border-border p-2 text-muted transition-colors hover:border-primary hover:text-primary"
+                  autoFocus
                   aria-label="Close"
                 >
                   <X size={18} />

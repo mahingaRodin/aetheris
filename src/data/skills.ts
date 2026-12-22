@@ -1,48 +1,57 @@
 import type { SkillCategory } from "@/types";
-
 export const skillCategories: SkillCategory[] = [
   {
-    id: "cloud-devops",
+    id: "Backend",
+    title: "Backend Engineering",
+    icon: "cpu",
+    skills: [
+      "Java · Spring Boot",
+      "Python · FastAPI",
+      "Go · REST APIs",
+      "Authentication & microservices",
+    ],
+  },
+  {
+    id: "Cloud",
     title: "Cloud & DevOps",
     icon: "cloud",
     skills: [
-      "Microsoft Azure",
-      "Docker / CI/CD",
-      "Linux Administration",
-      "Kubernetes Deployments",
+      "Linux · Bash · Nginx",
+      "Docker · Compose · Azure",
+      "Terraform · GitHub Actions",
+      "Kubernetes · Helm · CI/CD",
     ],
   },
   {
-    id: "cybersecurity",
-    title: "Cybersecurity",
-    icon: "shield",
-    skills: [
-      "Network Fundamentals",
-      "Phishing Detection ML",
-      "Secure API Design",
-      "Operational Security Labs",
-    ],
+    id: "Databases",
+    title: "Databases & Messaging",
+    icon: "cloud",
+    skills: ["PostgreSQL", "Redis", "Kafka"],
   },
   {
-    id: "robotics-embedded",
-    title: "Systems & Embedded",
+    id: "Frontend",
+    title: "Frontend",
     icon: "cpu",
-    skills: [
-      "C / C++",
-      "MQTT / IoT Control",
-      "ANPR & Vision Hardware",
-      "Bash Automation",
-    ],
+    skills: ["React · Next.js", "TypeScript · JavaScript", "HTML · CSS"],
   },
   {
-    id: "ai-ml",
-    title: "AI / ML",
+    id: "AI",
+    title: "AI & Machine Learning",
     icon: "brain",
     skills: [
-      "PyTorch / TensorFlow",
-      "YOLO Computer Vision",
-      "Diffusion Models Research",
-      "FastAPI ML Services",
+      "PyTorch · TensorFlow",
+      "OpenCV · YOLO",
+      "Python model integration",
+    ],
+  },
+  {
+    id: "Systems",
+    title: "Systems & Security",
+    icon: "shield",
+    skills: [
+      "C · C++",
+      "Networking · API security",
+      "Embedded systems · IoT · MQTT",
     ],
   },
 ];

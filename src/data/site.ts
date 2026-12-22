@@ -3,24 +3,26 @@ import type { SiteConfig, NavLink } from "@/types";
 export const siteConfig: SiteConfig = {
   brand: "RODIN",
   name: "Rodin Mahinga",
-  headline: "Engineering Intelligent Systems for the Future",
+  role: "Backend & DevOps Engineer",
+  url: "https://rodinportfolio.vercel.app",
+  location: "Kigali, Rwanda",
+  timezone: "UTC+2",
+  availability: "Available for remote contracts and full-time opportunities",
+  headline: "I build, deploy and maintain software that businesses depend on.",
   subheadline:
-    "Backend, DevOps, Azure, and Machine Learning engineer from Kigali—building secure APIs, cloud-native pipelines, and AI systems that scale from silicon to production. Open to full-time roles.",
-  titles: [
-    "Software Engineer",
-    "DevOps Engineer",
-    "Machine Learning Engineer",
-    "Systems Programmer",
-  ],
-  ctaPrimary: { label: "View Mission Control", href: "#projects" },
-  ctaSecondary: {
-    label: "View Credentials",
-    href: "#certificates",
-  },
+    "I'm a backend and DevOps engineer based in Kigali, Rwanda. I help startups, software agencies and development teams build reliable APIs, automate deployments and manage cloud infrastructure.",
+  cv: "/resume/rodin-mahinga-cv.pdf",
+  booking: "",
+  whatsapp: "250794415318",
+  ctaPrimary: { label: "Work With Me", href: "#contact" },
+  ctaSecondary: { label: "View My Projects", href: "#projects" },
   email: "mahingarodin@gmail.com",
   socials: [
     { label: "GitHub", href: "https://github.com/mahingaRodin" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/m-rodin-1b21a9375/" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/m-rodin-1b21a9375/",
+    },
     { label: "X", href: "https://x.com/rodin9878" },
   ],
 };
@@ -28,45 +30,41 @@ export const siteConfig: SiteConfig = {
 export const navLinks: NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Trajectory", href: "#trajectory" },
+  { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
-  // { label: "Research", href: "#research" }, // enable later
-  { label: "Credentials", href: "#certificates" },
+  { label: "Experience", href: "#trajectory" },
+  { label: "Skills", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
 
 export const stats = [
-  { value: "4+", label: "Years of Experience" },
-  { value: "96+", label: "Public Repositories" },
-  { value: "16+", label: "Systems Shipped" },
-  { value: "11", label: "Verified Credentials" },
+  { value: "APIs", label: "Backend engineering" },
+  { value: "CI/CD", label: "Deployment automation" },
+  { value: "Cloud", label: "Linux infrastructure" },
+  { value: "AI", label: "Model integration" },
 ];
-
 export const aboutContent = {
-  eyebrow: "Executive Summary",
-  title: "The Architect's Vision",
+  eyebrow: siteConfig.name,
   philosophy: "Precision in code, autonomy in action.",
-  body: "I am Uwonkunda Mahinga Rodin—a Software, DevOps, and Machine Learning engineer based in Kigali. Through contract and part-time engagements with Aphezis, Loxotech, and Rwanda TVET Board, I have designed scalable APIs, hardened delivery pipelines (including Azure-oriented cloud workflows), and shipped data-driven systems for AI and IoT. I am now seeking full-time roles where rigorous engineering meets executive-grade product leadership.",
+  body: "I'm Rodin. I work on the software behind products, from microinsurance platforms and multi-tenant retail systems to computer vision services. I like following a feature all the way from its first database table to the server where it runs.",
   pillars: [
     {
-      title: "Backend Systems at Scale",
+      title: "Backend Engineering",
       description:
-        "Spring Boot and FastAPI architectures with PostgreSQL, Redis, and Kafka—built for throughput, integrity, and operational clarity.",
+        "I design REST APIs, authentication and payment integrations with Spring Boot, FastAPI, PostgreSQL and Redis.",
     },
     {
-      title: "AI & Machine Learning",
+      title: "DevOps & Infrastructure",
       description:
-        "PyTorch and TensorFlow models for prediction, computer vision, and medical imaging research—including diffusion-based augmentation.",
+        "I set up Linux servers, package services with Docker and automate builds and deployments.",
     },
     {
-      title: "Cloud, Azure & DevOps",
+      title: "AI Integration",
       description:
-        "Dockerized CI/CD, Linux operations, and Microsoft Azure experience for reliable cloud delivery under real production pressure.",
+        "I connect Python models to applications, including computer vision pipelines that read water meters.",
     },
   ],
   portraitImage: "/profile/rodin_cp.png",
-  location: "Kigali, Rwanda",
-  phone: "+250 794 415 318",
-  organizations: "Open to opportunities · Contract alumni: EchoSols · Loxotech · RTB",
+  location: siteConfig.location,
+  organizations: siteConfig.timezone,
 };

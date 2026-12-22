@@ -6,6 +6,10 @@ export function HeroShader() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    if (
+      matchMedia("(max-width:767px), (prefers-reduced-motion:reduce)").matches
+    )
+      return;
     const canvas = canvasRef.current;
     if (!canvas) return;
 
@@ -130,10 +134,14 @@ export function HeroShader() {
       frameId = requestAnimationFrame(render);
     };
 
-    frameId = requestAnimationFrame(render);
-
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frameId);
+      if (entry.isIntersecting) frameId = requestAnimationFrame(render);
+    });
+    observer.observe(canvas);
     return () => {
       active = false;
+      observer.disconnect();
       cancelAnimationFrame(frameId);
       window.removeEventListener("mousemove", onMouseMove);
       resizeObserver.disconnect();

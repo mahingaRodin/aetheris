@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { MotionConfig } from "framer-motion";
+import { Services, Pricing, FAQ } from "./sections/Commerce";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { MagicCursor } from "@/components/effects/MagicCursor";
 import { FloatingTechIcons } from "@/components/effects/FloatingTechIcons";
 import { Hero } from "@/components/sections/Hero";
@@ -12,41 +12,53 @@ import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Trajectory } from "@/components/sections/Trajectory";
 import { Projects } from "@/components/sections/Projects";
-// import { Research } from "@/components/sections/Research"; // enable later
+// import { Research } from "@/components/sections/Research";
 import { Certificates } from "@/components/sections/Certificates";
-// import { Testimonials } from "@/components/sections/Testimonials"; // enable later
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Contact } from "@/components/sections/Contact";
 
-export function HomePage() {
-  const [booted, setBooted] = useState(false);
-
+import { useSyncExternalStore } from "react";
+const query = "(prefers-reduced-motion: reduce)";
+function listen(update: () => void) {
+  const pref = matchMedia(query);
+  pref.addEventListener("change", update);
+  return () => pref.removeEventListener("change", update);
+}
+export function HomePage({ enabled }: { enabled: boolean }) {
+  const reduced = useSyncExternalStore(
+    listen,
+    () => matchMedia(query).matches,
+    () => true,
+  );
   return (
-    <>
-      <LoadingScreen onComplete={() => setBooted(true)} />
-      <MagicCursor />
-      {booted && <FloatingTechIcons density="page" />}
-      <div
-        className={
-          booted
-            ? "relative z-[2] opacity-100 transition-opacity duration-700"
-            : "opacity-0"
-        }
-      >
+    <MotionConfig reducedMotion="user">
+      <a href="#main" className="skip">
+        Skip to content
+      </a>
+      {!reduced && (
+        <>
+          <MagicCursor />
+          <FloatingTechIcons density="page" />
+        </>
+      )}
+      <div className="relative z-[2]">
         <Navbar />
-        <main>
-          <Hero />
+        <main id="main">
+          <Hero reduced={reduced} />
           <StatsBar />
           <About />
-          <Skills />
-          <Trajectory />
+          <Services />
           <Projects />
-          {/* <Research /> — re-enable when research paper section is ready */}
+          <Trajectory />
+          <Skills />
           <Certificates />
-          {/* <Testimonials /> — re-enable when endorsements are ready */}
-          <Contact />
+          <Pricing />
+          <Testimonials />
+          <FAQ />
+          <Contact enabled={enabled} />
         </main>
         <Footer />
       </div>
-    </>
+    </MotionConfig>
   );
 }
