@@ -2,69 +2,72 @@ import type { TimelineItem } from "@/types";
 
 export const timeline: TimelineItem[] = [
   {
-    id: "exp-aphezis",
+    id: "rws",
     type: "experience",
     engagement: "contract",
-    title: "Machine Learning Engineer",
-    organization: "Aphezis",
-    location: "Kigali, Rwanda",
-    startDate: "02/2025",
-    endDate: "05/2025",
+    title: "Senior AI Data Annotator & Analyst",
+    organization: "RWS Group · Onnyx AI project",
+    location: "Remote",
+    startDate: "06/2026",
+    endDate: "09/2026",
     description:
-      "Contract engagement building production ML systems with PyTorch and TensorFlow—raising prediction accuracy and hardening generalization through regularization, cross-validation, and systematic hyperparameter search.",
-    highlights: [
-      "Improved prediction accuracy by 87% within two months",
-      "Reduced overfitting by 92% via regularization and validation discipline",
-    ],
+      "Annotated language model datasets, wrote Python checks for inconsistent labels and worked with researchers to refine annotation guidelines.",
+  },
+  {
+    id: "ingoboka",
+    type: "experience",
+    title: "Lead Full-Stack & DevOps Engineer",
+    organization: "Ingoboka · National Bank of Rwanda Fintech Hackathon",
+    location: "Rwanda",
+    startDate: "06/2026",
+    endDate: "09/2026",
+    description:
+      "Led the hackathon project, connecting a React frontend and USSD interface to a Spring Boot backend. Set up Docker and automated deployments.",
+  },
+  {
+    id: "echosols",
+    type: "experience",
+    title: "Chief Technology Officer",
+    organization: "EchoSols",
+    location: "Kigali, Rwanda",
+    startDate: "05/2023",
+    endDate: "08/2026",
+    description:
+      "Led technical planning and built multi-tenant cloud infrastructure with Terraform, Kubernetes and GitHub Actions.",
   },
   {
     id: "exp-loxotech",
     type: "experience",
-    engagement: "contract",
     title: "Backend Engineer",
     organization: "Loxotech",
     location: "Kigali, Rwanda",
     startDate: "04/2025",
-    endDate: "05/2026",
+    endDate: "04/2026",
     description:
-      "Contract backend engineering—designing and maintaining scalable Spring Boot APIs with PostgreSQL/Redis optimization, secure feature delivery, and architecture focused on measurable performance gains.",
-    highlights: [
-      "Enhanced system performance by 89% through optimized architecture",
-      "Cut query response time by 40% with PostgreSQL improvements",
-    ],
+      "Developed Spring Boot APIs and tuned PostgreSQL queries and Redis caching.",
   },
   {
     id: "exp-rtb",
     type: "experience",
     engagement: "contract",
     title: "Backend Engineer",
-    organization: "Rwanda TVET Board (RTB)",
+    organization: "Rwanda TVET Board",
     location: "Kigali, Rwanda",
     startDate: "04/2025",
     endDate: "04/2026",
     description:
-      "Contract delivery accelerating software releases with Docker-based CI/CD, Azure-aware cloud workflows, asynchronous API integrations, and structured code review practices across TVET digital platforms.",
-    highlights: [
-      "Accelerated delivery by 40% through automated CI/CD pipelines",
-      "Contributed to ePortfolio and Grant Management SaaS backends",
-      "Operated services with Azure-oriented DevOps patterns",
-    ],
+      "Built backend modules for the ePortfolio and Grant Management applications. Automated releases with Docker and GitHub Actions and reviewed asynchronous API integrations.",
   },
   {
     id: "lead-withintech",
-    type: "experience",
-    engagement: "part-time",
+    type: "education",
     title: "Python & Java Programming Trainer",
     organization: "WithinTech Rwanda",
     location: "Rwanda",
-    startDate: "04/2024",
-    endDate: "Present",
+    startDate: "High school program",
+    endDate: "Completed",
     description:
-      "Been offered a full-time training role coaching youth in Python and Java application development—translating production engineering standards into accessible, practice-first curriculum.",
-    highlights: [
-      "Trained over 100 students in Python and Java",
-      "Developed a curriculum that is used in the training"
-    ],
+      "I taught Python and Java and developed practice exercises during high school. I completed the program after graduation.",
   },
   {
     id: "award-missionnova",
@@ -82,7 +85,8 @@ export const timeline: TimelineItem[] = [
     id: "edu-rca",
     type: "education",
     engagement: "education",
-    title: "Software Programming , CyberSecurity and Embedded Systems · Advanced Level",
+    title:
+      "Software Programming, Cybersecurity and Embedded Systems · Advanced Level",
     organization: "Rwanda Coding Academy",
     location: "Nyabihu, Rwanda",
     startDate: "09/2023",
@@ -99,7 +103,6 @@ export const timeline: TimelineItem[] = [
     location: "Huye, Rwanda",
     startDate: "01/2020",
     endDate: "08/2023",
-    description:
-      "Foundational sciences and academic excellence (GPA 3.6/4.0) preceding advanced software engineering studies.",
+    description: "Studied science and mathematics.",
   },
 ];

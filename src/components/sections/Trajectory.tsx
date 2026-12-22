@@ -24,14 +24,15 @@ export function Trajectory() {
       <div className="container-aetheris">
         <div className="mb-16 max-w-3xl">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Chronology of Excellence
+            Work & education
           </p>
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-            Trajectory
+            Professional <span className="text-primary">Experience</span>
           </h2>
           <p className="mt-4 font-sans text-muted md:text-lg">
-            Contract and part-time engagements across ML, backend, DevOps, and
-            Azure-aware cloud delivery—open to full-time opportunities.
+            <a className="text-primary" href="#certificates">
+              View credentials →
+            </a>
           </p>
         </div>
 
@@ -55,7 +56,8 @@ export function Trajectory() {
                 <span className="absolute left-[-5px] top-1.5 h-2.5 w-2.5 rounded-full border border-primary bg-background shadow-[0_0_14px_rgba(244,202,80,0.55)]" />
                 <div className="mb-2 flex flex-wrap items-center gap-3">
                   <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
-                    {item.startDate} — {item.endDate}
+                    {item.startDate}
+                    {item.endDate && " – " + item.endDate}
                   </span>
                   <span className="rounded-full border border-primary/40 bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-secondary">
                     {engagementLabel[item.engagement ?? item.type] ?? item.type}

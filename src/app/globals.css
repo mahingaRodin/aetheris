@@ -81,9 +81,21 @@
 
   body {
     background:
-      radial-gradient(1200px 600px at 50% -10%, rgba(212, 175, 55, 0.12), transparent 55%),
-      radial-gradient(900px 500px at 100% 20%, rgba(244, 211, 94, 0.05), transparent 45%),
-      radial-gradient(800px 400px at 0% 80%, rgba(122, 76, 8, 0.18), transparent 50%),
+      radial-gradient(
+        1200px 600px at 50% -10%,
+        rgba(212, 175, 55, 0.12),
+        transparent 55%
+      ),
+      radial-gradient(
+        900px 500px at 100% 20%,
+        rgba(244, 211, 94, 0.05),
+        transparent 45%
+      ),
+      radial-gradient(
+        800px 400px at 0% 80%,
+        rgba(122, 76, 8, 0.18),
+        transparent 50%
+      ),
       var(--background);
     color: var(--foreground);
     font-family: var(--font-inter), system-ui, sans-serif;
@@ -99,7 +111,13 @@
 
 @layer utilities {
   .text-gold-gradient {
-    background: linear-gradient(135deg, #ffe088 0%, #f4ca50 35%, #d4af37 70%, #a67c1a 100%);
+    background: linear-gradient(
+      135deg,
+      #ffe088 0%,
+      #f4ca50 35%,
+      #d4af37 70%,
+      #a67c1a 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -123,9 +141,15 @@
   }
 
   .gold-panel {
-    background: linear-gradient(180deg, rgba(26, 22, 14, 0.95), rgba(18, 16, 10, 0.98));
+    background: linear-gradient(
+      180deg,
+      rgba(26, 22, 14, 0.95),
+      rgba(18, 16, 10, 0.98)
+    );
     border: 1px solid rgba(212, 175, 55, 0.28);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(212, 175, 55, 0.08);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.4),
+      0 0 40px rgba(212, 175, 55, 0.08);
   }
 
   .container-aetheris {
@@ -139,5 +163,139 @@
     .container-aetheris {
       padding-inline: 4rem;
     }
+  }
+}
+
+html {
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
+}
+body {
+  overflow-x: clip;
+  overflow-wrap: anywhere;
+}
+:focus-visible {
+  outline: 3px solid var(--gold-soft);
+  outline-offset: 4px;
+}
+.skip {
+  position: fixed;
+  top: -10rem;
+  left: 1rem;
+  background: var(--primary);
+  color: var(--background);
+  padding: 1rem;
+  z-index: 100;
+}
+.skip:focus {
+  top: 1rem;
+}
+.block-space {
+  @apply py-16 md:py-24;
+}
+.heading {
+  @apply font-display text-3xl font-bold tracking-tight md:text-4xl;
+}
+.heading span,
+summary:hover,
+summary:focus-visible {
+  color: var(--primary);
+}
+.intro {
+  @apply mt-4 mb-10 max-w-2xl text-muted leading-relaxed md:text-lg;
+}
+.note {
+  @apply mt-8 text-sm leading-relaxed text-muted max-w-4xl;
+}
+.cards {
+  @apply grid gap-6 md:grid-cols-2 xl:grid-cols-3;
+}
+.panel {
+  @apply min-w-0 rounded-2xl border border-border bg-card p-6 lg:p-8 text-muted transition-colors duration-300 hover:border-primary/70 leading-relaxed;
+}
+.panel h3 {
+  @apply font-display text-xl font-semibold text-foreground;
+}
+.panel li {
+  @apply ml-4 list-disc marker:text-primary text-sm leading-7;
+}
+.action {
+  @apply min-h-12 inline-flex items-center justify-center text-center rounded-full border border-primary text-primary font-mono text-xs font-bold tracking-wider uppercase px-5 py-3 hover:bg-primary/10 transition-colors;
+}
+.action.solid {
+  @apply bg-primary text-on-primary hover:brightness-110;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+details[open] > p,
+details[open] > dl {
+  animation: show 0.25s ease-out;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+#enquiry :is(input, select, textarea) {
+  @apply w-full min-w-0 mt-2 p-3 border rounded-lg border-muted/70 bg-background text-base text-foreground;
+}
+#enquiry select {
+  white-space: normal;
+  min-height: 3.25rem;
+}
+#enquiry textarea {
+  resize: vertical;
+}
+@media (max-width: 380px) {
+  .panel {
+    padding: 1rem;
+  }
+  #enquiry select {
+    font-size: 14px;
+    padding-inline: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  [style*="opacity: 0"]:is(article, nav, header *, section div) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+#about,
+#trajectory {
+  overflow-x: clip;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home > div.relative {
+    animation: hero-in 0.5s ease-out;
+  }
+}
+@keyframes hero-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+#pricing .recommended {
+  border-color: var(--primary);
+  box-shadow: 0 0 32px #d4af3710;
+}
+@media (max-width: 767px) {
+  #home {
+    background: radial-gradient(ellipse at center, #211b0e66, transparent 70%);
   }
 }

@@ -1,5 +1,9 @@
 "use client";
 
+import { useState } from "react";
+import Link from "next/link";
+import { trackEvent } from "../Tracking";
+import type { Project } from "@/types";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -19,10 +23,68 @@ function GitHubIcon({ size = 14 }: { size?: number }) {
   );
 }
 
-export function Projects() {
-  const featured = projects.find((p) => p.featured) ?? projects[0];
-  const rest = projects.filter((p) => p.id !== featured.id);
-
+function Study({ project: p }: { project: Project }) {
+  return (
+    <>
+      <details
+        className="mb-3"
+        onToggle={(e) => {
+          if (e.currentTarget.open) trackEvent("project_case_study_opened");
+        }}
+      >
+        <summary className="py-3 text-primary">View Case Study</summary>
+        <dl className="text-sm text-muted leading-relaxed">
+          {[
+            ["The problem", p.problem],
+            ["My role & challenge", p.role],
+            ["Approach & architecture", p.approach],
+            ["Result", p.result],
+            ["Technologies", p.techStack.join(", ")],
+          ].map(([term, value]) => (
+            <div key={term}>
+              <dt className="mt-3 font-bold text-foreground">{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+      <div className="flex flex-wrap gap-4 text-primary text-sm">
+        <a
+          data-event="project_source_clicked"
+          href={p.githubLink}
+          className="inline-flex gap-2 items-center"
+        >
+          <GitHubIcon />
+          View Source Code
+        </a>
+        {p.liveLink && (
+          <a href={p.liveLink} data-event="project_demo_clicked">
+            Live Demo ↗
+          </a>
+        )}
+        {p.caseStudyLink && (
+          <a href={p.caseStudyLink} data-event="project_source_clicked">
+            Frontend ↗
+          </a>
+        )}
+        {p.id === "epiguard" && (
+          <a
+            data-event="project_source_clicked"
+            href="https://github.com/mahingaRodin/epiguard-micorservice-ai"
+          >
+            AI source ↗
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+export function Projects({ all = false }: { all?: boolean }) {
+  const [filter, setFilter] = useState("All");
+  const [featured, ...rest] =
+    filter === "All"
+      ? projects.slice(0, all ? projects.length : 4)
+      : projects.filter((p) => p.categories.includes(filter));
   return (
     <section id="projects" className="bg-section py-24 md:py-32">
       <div className="container-aetheris">
@@ -32,7 +94,7 @@ export function Projects() {
               Portfolio Index
             </p>
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Premier <span className="text-primary">Deployments</span>
+              Selected <span className="text-primary">Projects</span>
             </h2>
             <p className="mt-3 max-w-xl font-sans text-sm text-muted md:text-base">
               Selected systems from{" "}
@@ -40,7 +102,7 @@ export function Projects() {
                 href="https://github.com/mahingaRodin?tab=repositories"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary transition-opacity hover:opacity-80"
+                className="text-primary underline transition-opacity hover:opacity-80"
               >
                 github.com/mahingaRodin
               </a>
@@ -59,7 +121,26 @@ export function Projects() {
           </motion.a>
         </div>
 
+        <div
+          className="flex flex-wrap gap-2 mb-8"
+          role="group"
+          aria-label="Filter projects"
+        >
+          {["All", ...new Set(projects.flatMap((p) => p.categories))].map(
+            (label) => (
+              <button
+                key={label}
+                aria-pressed={label === filter}
+                onClick={() => setFilter(label)}
+                className={"action " + (label === filter ? "solid" : "")}
+              >
+                {label}
+              </button>
+            ),
+          )}
+        </div>
         <motion.article
+          id={featured.id}
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -72,7 +153,7 @@ export function Projects() {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
               <Image
                 src={featured.imagePath}
-                alt={featured.title}
+                alt=""
                 fill
                 className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 50vw"
@@ -80,7 +161,7 @@ export function Projects() {
             </div>
             <div className="flex flex-col justify-center p-8 md:p-12">
               <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
-                Flagship
+                {featured.featured ? "Flagship" : filter}
               </p>
               <h3 className="mb-4 font-display text-2xl font-bold md:text-3xl">
                 {featured.title}
@@ -98,26 +179,7 @@ export function Projects() {
                   </span>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-4">
-                <motion.a
-                  href={featured.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-primary transition-opacity hover:opacity-80"
-                >
-                  <GitHubIcon size={14} /> Source
-                </motion.a>
-                <motion.a
-                  href={featured.liveLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileTap={{ scale: 0.95 }}
-                  className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-foreground"
-                >
-                  Live <ArrowUpRight size={14} />
-                </motion.a>
-              </div>
+              <Study project={featured} />
             </div>
           </div>
         </motion.article>
@@ -126,6 +188,7 @@ export function Projects() {
           {rest.map((project, index) => (
             <motion.article
               key={project.id}
+              id={project.id}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -137,7 +200,7 @@ export function Projects() {
               <div className="relative aspect-[16/10] overflow-hidden bg-[#111]">
                 <Image
                   src={project.imagePath}
-                  alt={project.title}
+                  alt=""
                   fill
                   className="object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -148,7 +211,7 @@ export function Projects() {
                 <h3 className="mb-2 font-display text-lg font-semibold">
                   {project.title}
                 </h3>
-                <p className="mb-5 line-clamp-3 font-sans text-sm leading-relaxed text-muted">
+                <p className="mb-5  font-sans text-sm leading-relaxed text-muted">
                   {project.description}
                 </p>
                 <div className="mb-4 flex flex-wrap gap-2">
@@ -161,19 +224,19 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
-                <a
-                  href={project.githubLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-primary"
-                >
-                  <GitHubIcon size={12} /> View repo
-                </a>
+                <Study project={project} />
               </div>
             </motion.article>
           ))}
         </div>
       </div>
+      {!all && (
+        <div className="text-center mt-8">
+          <Link href="/projects" className="action">
+            View All Projects
+          </Link>
+        </div>
+      )}
     </section>
   );
 }

@@ -26,10 +26,9 @@ export function PdfViewerModal({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [page, setPage] = useState(1);
   const [pageCount, setPageCount] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const docRef = useRef<any>(null);
+  const docRef = useRef<import("pdfjs-dist").PDFDocumentProxy | null>(null);
   const loadIdRef = useRef(0);
 
   useEffect(() => {
@@ -55,11 +54,6 @@ export function PdfViewerModal({
 
     const loadId = ++loadIdRef.current;
     let cancelled = false;
-    setLoading(true);
-    setError(null);
-    setPage(1);
-    setPageCount(0);
-    docRef.current = null;
 
     (async () => {
       try {
@@ -78,7 +72,7 @@ export function PdfViewerModal({
 
         const doc = await loadingTask.promise;
         if (cancelled || loadId !== loadIdRef.current) {
-          await doc.cleanup();
+          await loadingTask.destroy();
           return;
         }
 
@@ -103,7 +97,7 @@ export function PdfViewerModal({
       cancelled = true;
       const doc = docRef.current;
       docRef.current = null;
-      void doc?.cleanup?.();
+      void doc?.loadingTask.destroy();
     };
   }, [open, pdfPath]);
 
@@ -113,7 +107,7 @@ export function PdfViewerModal({
     }
 
     let cancelled = false;
-
+    let task: import("pdfjs-dist").RenderTask | undefined;
     (async () => {
       try {
         const doc = docRef.current;
@@ -135,11 +129,13 @@ export function PdfViewerModal({
         canvas.height = viewport.height;
         context.clearRect(0, 0, canvas.width, canvas.height);
 
-        await pdfPage.render({
+        const rendering = pdfPage.render({
           canvasContext: context,
           viewport,
           canvas,
-        }).promise;
+        });
+        task = rendering;
+        await rendering.promise;
       } catch (err) {
         if (!cancelled) {
           console.error(err);
@@ -150,6 +146,7 @@ export function PdfViewerModal({
 
     return () => {
       cancelled = true;
+      task?.cancel();
     };
   }, [open, page, pageCount, loading]);
 
@@ -157,6 +154,25 @@ export function PdfViewerModal({
     <AnimatePresence>
       {open && (
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={title}
+          onKeyDown={(e) => {
+            if (e.key !== "Tab") return;
+            const controls = e.currentTarget.querySelectorAll<HTMLElement>(
+              "button:enabled, a[href]",
+            );
+            const first = controls[0],
+              last = controls[controls.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            }
+            if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }}
           className="fixed inset-0 z-[80] flex items-center justify-center p-3 md:p-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -202,6 +218,7 @@ export function PdfViewerModal({
                   type="button"
                   onClick={onClose}
                   className="rounded-full border border-border p-2 text-muted transition-colors hover:border-primary hover:text-primary"
+                  autoFocus
                   aria-label="Close"
                 >
                   <X size={18} />

@@ -37,13 +37,14 @@ export function MagneticButton({
   const springY = useSpring(y, { stiffness: 180, damping: 16, mass: 0.4 });
 
   function handleMove(e: React.MouseEvent) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const offsetX = e.clientX - rect.left - rect.width / 2;
     const offsetY = e.clientY - rect.top - rect.height / 2;
-    x.set(offsetX * 0.25);
-    y.set(offsetY * 0.25);
+    x.set(offsetX * 0.08);
+    y.set(offsetY * 0.08);
   }
 
   function handleLeave() {

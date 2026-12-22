@@ -19,17 +19,16 @@ export function Skills() {
         <div className="mb-14 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">
-              Technical <span className="text-primary">Ecosystem</span>
+              Technical <span className="text-primary">Skills</span>
             </h2>
             <p className="mt-4 max-w-xl font-sans text-muted">
-              Comprehensive mastery over the modern technology stack, from
-              silicon to software.
+              Tools I use to build, deploy and support applications.
             </p>
           </div>
           <div className="divider-luxury hidden flex-1 md:mx-12 md:mb-3 md:block" />
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, index) => {
             const Icon = iconMap[category.icon];
             return (

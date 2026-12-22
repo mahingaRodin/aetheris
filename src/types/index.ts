@@ -4,11 +4,15 @@ export interface Project {
   description: string;
   techStack: string[];
   githubLink: string;
-  liveLink: string;
-  caseStudyLink: string;
+  liveLink?: string;
+  caseStudyLink?: string;
   imagePath: string;
   featured?: boolean;
-  category?: "Robotics" | "Cloud" | "Security" | "AI" | "Embedded";
+  categories: string[];
+  problem: string;
+  role: string;
+  approach: string;
+  result: string;
 }
 
 export interface Certificate {
@@ -32,7 +36,8 @@ export interface Testimonial {
   role: string;
   company: string;
   quote: string;
-  avatarImage: string;
+  avatarImage?: string;
+  linkedin?: string;
 }
 
 export interface SkillCategory {
@@ -65,7 +70,14 @@ export interface SiteConfig {
   name: string;
   headline: string;
   subheadline: string;
-  titles: string[];
+  role: string;
+  location: string;
+  timezone: string;
+  availability: string;
+  cv: string;
+  booking: string;
+  whatsapp: string;
+  url: string;
   ctaPrimary: { label: string; href: string };
   ctaSecondary: { label: string; href: string };
   email: string;
