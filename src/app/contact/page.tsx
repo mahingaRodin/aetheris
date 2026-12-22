@@ -13,9 +13,7 @@ export default function Page() {
         </Link>
         <h1 className="sr-only">Contact · Rodin Mahinga</h1>
       </div>
-      <Contact
-        enabled={!!(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)}
-      />
+      <Contact />
     </main>
   );
 }

@@ -38,9 +38,7 @@ export default function Page() {
           __html: JSON.stringify(schema).replaceAll("<", "\\u003c"),
         }}
       />
-      <HomePage
-        enabled={!!(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)}
-      />
+      <HomePage />
     </>
   );
 }

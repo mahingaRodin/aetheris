@@ -5,18 +5,16 @@ import { fields, types, validate } from "@/data/enquiry";
 import { plans, services } from "@/data/commerce";
 import { siteConfig as profile } from "@/data/site";
 import { trackEvent } from "@/components/Tracking";
-export function Contact({ enabled }: { enabled: boolean }) {
+export function Contact() {
   const [type, setType] = useState(types[0]);
   const [choice, setChoice] = useState("");
   const [status, setStatus] = useState("");
-  const [draft, setDraft] = useState("");
   const started = useRef(false);
 
   function choose(next: string, value = "") {
     setType(next);
     setChoice(value);
     setStatus("");
-    setDraft("");
   }
   useEffect(() => {
     function select(slug?: string, plan?: string) {
@@ -47,21 +45,6 @@ export function Contact({ enabled }: { enabled: boolean }) {
       );
       return;
     }
-    const url =
-      "mailto:" +
-      profile.email +
-      "?subject=" +
-      encodeURIComponent(message.subject) +
-      "&body=" +
-      encodeURIComponent(message.text);
-    if (!enabled) {
-      setDraft(url);
-      setStatus(
-        "Finish sending in your email app. If it doesn’t open, use the direct email link.",
-      );
-      location.href = url;
-      return;
-    }
     setStatus("Sending…");
     try {
       const r = await fetch("/api/contact", {
@@ -75,7 +58,6 @@ export function Contact({ enabled }: { enabled: boolean }) {
             ? "Too many attempts. Please wait ten minutes or email me directly."
             : "I couldn’t confirm your submission. Please try again or email me directly.",
         );
-        setDraft(url);
         trackEvent("contact_form_failed");
         return;
       }
@@ -90,7 +72,6 @@ export function Contact({ enabled }: { enabled: boolean }) {
       else if (type === types[0]) trackEvent("freelance_enquiry");
       else if (type === types[1]) trackEvent("maintenance_enquiry");
     } catch {
-      setDraft(url);
       setStatus(
         "Connection interrupted. Please check your connection or use email.",
       );
@@ -190,7 +171,6 @@ export function Contact({ enabled }: { enabled: boolean }) {
 
             onSubmit={submit}
             onChange={() => {
-              setDraft("");
               setStatus("");
               if (!started.current) {
                 started.current = true;
@@ -201,10 +181,8 @@ export function Contact({ enabled }: { enabled: boolean }) {
           >
             <h3>Send an enquiry</h3>
             <p className="my-4 text-sm">
-              {enabled
-                ? "Your message goes directly to my inbox."
-                : "This form prepares a draft for your email app. You’ll send it there."}{" "}
-              Fields marked * are required.
+              I’ll reply to the email address you provide. Fields marked * are
+              required.
             </p>
             <fieldset
               disabled={busy}
@@ -269,21 +247,12 @@ export function Contact({ enabled }: { enabled: boolean }) {
                 );
               })}
               <button className="action solid sm:col-span-2" disabled={busy}>
-                {busy
-                  ? "Sending…"
-                  : enabled
-                    ? "Send Enquiry"
-                    : "Open Email Draft"}
+                {busy ? "Sending…" : "Send Enquiry"}
               </button>
             </fieldset>
             <p role="status" className="mt-3">
               {status}
             </p>
-            {draft && (
-              <a href={draft} className="text-primary underline">
-                Open draft in email app
-              </a>
-            )}
           </form>
         </div>
       </div>
